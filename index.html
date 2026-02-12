@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Daily Expense Tracker</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #87CEEB, #00BFFF);
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    width: 380px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    color: #0077b6;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #00BFFF;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #009acd;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+li {
+    background: #f1f9ff;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.total {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+    color: #0077b6;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Daily Expense Tracker</h2>
+
+    <input type="text" id="name" placeholder="Expense Name">
+    <input type="number" id="amount" placeholder="Amount">
+    
+    <select id="category">
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Bills</option>
+    </select>
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <ul id="expenseList"></ul>
+
+    <div class="total">Total: ₹ <span id="total">0</span></div>
+</div>
+
+<script>
+let total = 0;
+
+function addExpense() {
+    let name = document.getElementById("name").value;
+    let amount = parseFloat(document.getElementById("amount").value);
+    let category = document.getElementById("category").value;
+
+    if(name === "" || isNaN(amount)) {
+        alert("Please enter valid details");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.innerHTML = `${name} (${category}) - ₹${amount}
+    <button class="delete-btn" onclick="deleteExpense(this, ${amount})">X</button>`;
+
+    document.getElementById("expenseList").appendChild(li);
+
+    total += amount;
+    document.getElementById("total").innerText = total;
+
+    document.getElementById("name").value = "";
+    document.getElementById("amount").value = "";
+}
+
+function deleteExpense(button, amount) {
+    button.parentElement.remove();
+    total -= amount;
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
